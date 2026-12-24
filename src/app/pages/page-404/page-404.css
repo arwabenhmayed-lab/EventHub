@@ -1,0 +1,21 @@
+
+.page-404 {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.page-404 h1 {
+  font-size: 90px;
+  margin: 0;
+  color: #514a91;
+}
+
+.page-404 a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  color: white;
+  background: #29245c;
+  text-decoration: none;
+  border-radius: 7px;
+}

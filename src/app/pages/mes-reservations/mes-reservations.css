@@ -1,0 +1,30 @@
+
+h1 {
+  color: #29245c;
+}
+
+.reservations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.reservation-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5e5ee;
+  border-radius: 10px;
+}
+
+.reservation-card h2 {
+  color: #29245c;
+}
+
+.reservation-card button {
+  padding: 10px 15px;
+  background: #a52c43;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

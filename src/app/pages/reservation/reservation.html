@@ -1,0 +1,54 @@
+@if (evenement(); as e) {
+  <section class="formulaire-container">
+    <h1>Réserver : {{ e.titre }}</h1>
+    <p>{{ restantes() }} places encore disponibles</p>
+
+    <form [formGroup]="formulaire" (ngSubmit)="reserver()">
+
+      <label>Nom et prénom</label>
+      <input type="text" formControlName="nom">
+
+      @if (f.nom.touched && f.nom.hasError('required')) {
+        <small>Le nom est obligatoire.</small>
+      }
+      @if (f.nom.touched && f.nom.hasError('pattern')) {
+        <small>Entrez au moins deux mots.</small>
+      }
+
+      <label>Numéro de téléphone</label>
+      <input type="tel" formControlName="telephone" placeholder="XXXXXXXX">
+
+      @if (f.telephone.touched && f.telephone.invalid) {
+        <small>Le téléphone doit contenir exactement 8 chiffres.</small>
+      }
+
+      <label>Nombre de places (1 à 4)</label>
+      <input type="number" formControlName="nbPlaces" min="1" max="4">
+
+      @if (f.nbPlaces.touched && f.nbPlaces.hasError('min')) {
+        <small>Réservez au moins une place.</small>
+      }
+      @if (f.nbPlaces.touched && f.nbPlaces.hasError('max')) {
+        <small>Vous ne pouvez pas dépasser 4 places.</small>
+      }
+      @if (f.nbPlaces.touched && f.nbPlaces.hasError('placesInsuffisantes')) {
+        <small>Il n'y a pas assez de places disponibles.</small>
+      }
+
+      <label class="conditions">
+        <input type="checkbox" formControlName="conditions">
+        J'accepte les conditions de réservation.
+      </label>
+
+      @if (f.conditions.touched && f.conditions.invalid) {
+        <small>Vous devez accepter les conditions.</small>
+      }
+
+      <button type="submit">Confirmer la réservation</button>
+
+      <a routerLink="/evenements">Annuler</a>
+    </form>
+  </section>
+} @else {
+  <p>Événement introuvable.</p>
+}

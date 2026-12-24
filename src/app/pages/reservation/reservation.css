@@ -1,0 +1,56 @@
+
+.formulaire-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+}
+
+.formulaire-container h1 {
+  color: #29245c;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+form label {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+form input:not([type="checkbox"]) {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+form small {
+  color: #c62828;
+}
+
+.conditions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+form button {
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 7px;
+  background: #29245c;
+  color: white;
+  cursor: pointer;
+}
+
+form a {
+  text-align: center;
+  color: #514a91;
+}

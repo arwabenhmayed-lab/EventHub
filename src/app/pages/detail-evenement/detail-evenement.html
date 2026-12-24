@@ -1,0 +1,43 @@
+@if (evenement(); as e) {
+  <article class="detail">
+    <a routerLink="/evenements" class="retour">← Retour aux événements</a>
+
+    <span class="categorie">{{ e.categorie }}</span>
+
+    <h1>{{ e.titre }}</h1>
+
+    <p class="description">{{ e.description }}</p>
+
+    <div class="informations">
+      <p><strong>Club organisateur :</strong> {{ e.club }}</p>
+      <p><strong>Date :</strong> {{ e.date | date:'dd/MM/yyyy à HH:mm' }}</p>
+      <p><strong>Lieu :</strong> {{ e.lieu }}</p>
+      <p><strong>Prix :</strong> {{ e.gratuit ? 'Gratuit' : 'Payant' }}</p>
+      <p><strong>Capacité :</strong> {{ e.capacite }} personnes</p>
+      <p><strong>Places réservées :</strong> {{ e.placesReservees }}</p>
+      <p><strong>Places restantes :</strong> {{ getEvenementRestantes() }}</p>
+    </div>
+
+    <div class="progression">
+      <div
+        class="barre"
+        [style.width.%]="(e.placesReservees / e.capacite) * 100"
+      ></div>
+    </div>
+
+    @if (termine) {
+  <p class="message termine">Cet événement est terminé.</p>
+} @else if (getEvenementRestantes() === 0) {
+  <p class="message complet">Cet événement est complet.</p>
+} @else if (dejaInscrit()) {
+  <p class="message">Vous avez déjà réservé cet événement.</p>
+} @else {
+  <a [routerLink]="['/evenements', e.id, 'reserver']" class="bouton">
+    Réserver des places
+  </a>
+}
+
+  </article>
+} @else {
+  <p class="message">Événement introuvable.</p>
+}

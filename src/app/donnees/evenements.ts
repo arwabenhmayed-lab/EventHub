@@ -1,4 +1,3 @@
-
 import { Evenement } from '../modeles/evenement';
 
 export const EVENEMENTS_INITIAUX: Evenement[] = [

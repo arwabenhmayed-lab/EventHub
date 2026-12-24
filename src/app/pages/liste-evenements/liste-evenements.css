@@ -1,0 +1,51 @@
+
+.introduction {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.introduction h1 {
+  color: #29245c;
+  font-size: 30px;
+}
+
+.favoris {
+  color: #a34b78;
+  font-weight: bold;
+}
+
+.filtres {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.filtres input,
+.filtres select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #d6d4e4;
+  border-radius: 8px;
+  background: white;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.aucun {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 35px;
+  color: #777;
+}
+
+@media (max-width: 700px) {
+  .filtres {
+    grid-template-columns: 1fr;
+  }
+}

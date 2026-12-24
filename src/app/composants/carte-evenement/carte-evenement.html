@@ -1,0 +1,52 @@
+<article
+  class="carte"
+  [class.termine]="evenement().date < maintenant"
+>
+  @switch (evenement().categorie) {
+    @case ('atelier') {
+      <span class="categorie atelier">Atelier</span>
+    }
+    @case ('conference') {
+      <span class="categorie conference">Conférence</span>
+    }
+    @case ('competition') {
+      <span class="categorie competition">Compétition</span>
+    }
+    @case ('sortie') {
+      <span class="categorie sortie">Sortie</span>
+    }
+  }
+
+  <h3>{{ evenement().titre }}</h3>
+
+  <p>{{ evenement().description }}</p>
+
+  <p>
+    <strong>Club :</strong>
+    {{ evenement().club }}
+  </p>
+
+  <p>
+    <strong>Date :</strong>
+    {{ evenement().date | date:'dd/MM/yyyy à HH:mm' }}
+  </p>
+
+  <p>
+    <strong>Lieu :</strong>
+    {{ evenement().lieu }}
+  </p>
+
+  <p class="etat">
+    {{ evenement() | etatPlaces }}
+  </p>
+
+  <div class="actions">
+    <a [routerLink]="['/evenements', evenement().id]">
+      Voir les détails
+    </a>
+
+    <button type="button" (click)="ajouterFavori()">
+      ♡ Favori
+    </button>
+  </div>
+</article>

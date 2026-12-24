@@ -1,0 +1,72 @@
+<section class="creation">
+  <h1>Créer un événement</h1>
+  <p>Complétez les informations pour publier votre événement.</p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="publier()">
+
+    <label>Titre</label>
+    <input type="text" formControlName="titre">
+
+    @if (f.titre.touched && f.titre.hasError('required')) {
+      <small>Le titre est obligatoire.</small>
+    }
+    @if (f.titre.touched && (f.titre.hasError('minlength') || f.titre.hasError('maxlength'))) {
+      <small>Le titre doit contenir entre 5 et 60 caractères.</small>
+    }
+
+    <label>Description</label>
+    <textarea formControlName="description" rows="5"></textarea>
+
+    @if (f.description.touched && f.description.invalid) {
+      <small>La description doit contenir au moins 20 caractères.</small>
+    }
+
+    <label>Catégorie</label>
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+
+    <label>Club organisateur</label>
+    <input type="text" formControlName="club">
+
+    @if (f.club.touched && f.club.invalid) {
+      <small>Le nom du club est obligatoire.</small>
+    }
+
+    <label>Lieu</label>
+    <input type="text" formControlName="lieu">
+
+    @if (f.lieu.touched && f.lieu.invalid) {
+      <small>Le lieu est obligatoire.</small>
+    }
+
+    <label>Date et heure</label>
+    <input type="datetime-local" formControlName="date">
+
+    @if (f.date.touched && f.date.hasError('required')) {
+      <small>La date est obligatoire.</small>
+    }
+    @if (f.date.touched && f.date.hasError('dateNonValide')) {
+      <small>La date doit être dans le futur.</small>
+    }
+
+    <label>Capacité maximale</label>
+    <input type="number" min="5" formControlName="capacite">
+
+    @if (f.capacite.touched && f.capacite.invalid) {
+      <small>La capacité doit être un entier supérieur ou égal à 5.</small>
+    }
+
+    <label class="gratuit">
+      <input type="checkbox" formControlName="gratuit">
+      Événement gratuit
+    </label>
+
+    <button type="submit" [disabled]="formulaire.invalid">
+      Publier l'événement
+    </button>
+  </form>
+</section>

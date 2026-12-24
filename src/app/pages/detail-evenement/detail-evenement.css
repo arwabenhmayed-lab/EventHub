@@ -1,0 +1,77 @@
+
+.detail {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #00000012;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #514a91;
+  text-decoration: none;
+}
+
+.categorie {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #eeeafa;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.detail h1 {
+  color: #29245c;
+  font-size: 32px;
+}
+
+.description {
+  line-height: 1.8;
+  color: #555;
+}
+
+.informations {
+  margin: 25px 0;
+  line-height: 1.8;
+}
+
+.progression {
+  height: 12px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 25px 0;
+}
+
+.barre {
+  height: 100%;
+  background: #6b5bc5;
+  transition: width 0.3s;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 13px 22px;
+  background: #29245c;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+.message {
+  padding: 15px;
+  border-radius: 7px;
+}
+
+.complet {
+  background: #ffe4e4;
+  color: #a32323;
+}
+
+.termine {
+  background: #eee;
+  color: #666;
+}

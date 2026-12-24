@@ -1,0 +1,72 @@
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5e5ee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.carte h3 {
+  color: #29245c;
+  margin: 0;
+}
+
+.carte p {
+  margin: 3px 0;
+  line-height: 1.5;
+}
+
+.categorie {
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eeeafa;
+  color: #29245c;
+  text-transform: capitalize;
+}
+
+.categorie.atelier { background: #dff5e5; }
+.categorie.conference { background: #e1edff; }
+.categorie.competition { background: #fff0d9; }
+.categorie.sortie { background: #fce3ed; }
+
+.etat {
+  font-weight: bold;
+  color: #26834a;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions a, .actions button {
+  padding: 9px 13px;
+  border-radius: 6px;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions a {
+  background: #29245c;
+  color: white;
+}
+
+.actions button {
+  background: #eeeafa;
+  color: #29245c;
+}
+.carte.termine {
+  background: #e9e9e9;
+  opacity: 0.75;
+}
+
+.carte.termine h3 {
+  color: #777;
+}
